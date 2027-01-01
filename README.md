@@ -1,6 +1,6 @@
 # Dedenin Durağı
 
-İzmir Konak, Alsancak ve Pınarbaşı'nda geçen, telefonda yatay oynanan 3D taksi ve taşımacılık oyunu. Tarayıcıda çalışır, kurulum istemez. Şu an beta (6.1).
+İzmir Konak, Alsancak ve Pınarbaşı'nda geçen, telefonda yatay oynanan 3D taksi ve taşımacılık oyunu. Tarayıcıda çalışır, kurulum istemez. Şu an beta (6.2).
 
 ## Oynamak
 

@@ -118,7 +118,7 @@ const im = () => [O.arac, O.tur, G.W, G.H].join();
 // ---- dikiz aynası: arka görüntü seyrek ve küçük çizilir
 const aynaU = { uA: { value: null }, uV: { value: 0 }, uR: { value: new T.Color('#8fa3b2') }, uY: { value: new T.Color('#50555a') } };
 const aynaMal = new T.ShaderMaterial({ uniforms: aynaU, toneMapped: false, vertexShader: 'varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform sampler2D uA;uniform float uV;uniform vec3 uR,uY;varying vec2 vU;void main(){vec3 c=uV>.5?texture2D(uA,vec2(1.-vU.x,vU.y)).rgb:mix(uY,uR,smoothstep(.38,.56,vU.y));vec2 k=min(vU,1.-vU);c*=mix(.55,.92,smoothstep(0.,.06,min(k.x*3.4,k.y)));gl_FragColor=vec4(c,1.);}' });
-const aC = G.buk.kam(new T.PerspectiveCamera(17, 3.5, 1, 260), () => O); let aT = null, aN = 0, aW = 0, aH = 0;
+const aC = G.buk.kam(new T.PerspectiveCamera(17, 3.5, 1, 110), () => O); let aT = null, aN = 0, aW = 0, aH = 0;
 function ayna() {
   if (G.ic.sev() < 2) { aynaU.uV.value = 0; aN = 0; return; } if (aN++ % 4) return;
   const c = rend.domElement, w = Math.min(480, Math.round(16 * u / H * c.height)) & ~1, h = Math.round(w * 4.6 / 16) & ~1; if (!aT || aW !== w || aH !== h) { aT?.dispose(); aT = new T.FramebufferTexture(w, h); aT.minFilter = aT.magFilter = T.LinearFilter; aynaU.uA.value = aT; aW = w; aH = h; }

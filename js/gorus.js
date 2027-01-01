@@ -25,7 +25,7 @@ D.ele = (kam, ayna) => { if (kam) { kam.updateMatrixWorld(); kam.goz ??= G.buk.k
   tam = ayna || golge ? 0 : 1; ek.copy(kam.goz()); eq.copy(kam.quaternion);
   fr.setFromProjectionMatrix(mt.multiplyMatrices(kam.projectionMatrix, kam.matrixWorldInverse)); const { x, z } = kam.goz();
   if (!ayna) ufukKur(kam, D.kes.uKes.value.z > 0 ? D.kes.uKesZ.value + 2 : 0); const bak = ayna || golge; // gölge çekilirken görünmeyen binalar da lazım
-  for (const A of [D.uzakAg, D.detay]) for (const a of A) { const m = a[0]; m.visible = !!a[7] && (bak || !gizK(a[1], a[2], a[3], a[4], a[8], a[9], a[5])); if (m.visible) m.sira = 20 + Math.sqrt(D.kutuUzak(a, x, z)) + (m.yer || 0) * 1000; }
+  for (const A of [D.uzakAg, D.detay]) for (const a of A) { const m = a[0]; m.visible = !!a[7] && !(ayna && A === D.detay) /* ufak eşya aynada seçilmez */ && (bak || !gizK(a[1], a[2], a[3], a[4], a[8], a[9], a[5])); if (m.visible) m.sira = 20 + Math.sqrt(D.kutuUzak(a, x, z)) + (m.yer || 0) * 1000; }
   golgeli = bak; D.agacEle(golge ? null : agacGor); };
 // önce yakındaki, sonra arkasındaki, en son zemin: alttaki piksel boşuna boyanmaz
 D.rend.setOpaqueSort((a, b) => a.groupOrder - b.groupOrder || a.renderOrder - b.renderOrder || (a.object.sira || 0) - (b.object.sira || 0) || a.material.id - b.material.id || a.z - b.z || a.id - b.id);
