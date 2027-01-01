@@ -1,0 +1,36 @@
+// Modeller ve dokular. Kaynaklar ve lisanslar: lisans.txt
+{
+const T = THREE, TL = new T.TextureLoader(), GL = new GLTFLoader(); const V = G.V = { doku: {}, geo: {}, ins: {} }; let bit = 0, top = 1;
+const say = p => { top++; return p.then(r => { bit++; G.yukle?.(bit / top); return r; }); };
+const dene = async (f, n = 3) => { for (let i = 0; ; i++) try { return await f(); } catch (e) { if (i >= n - 1) throw e; await new Promise(r => setTimeout(r, 400 * (i + 1))); } };
+G.dokuAl = (yol, renkli = true, tekrar = true) => V.doku[yol + renkli] ??= say(dene(() => TL.loadAsync('v/' + yol + '.webp')).then(t => { t.colorSpace = renkli ? T.SRGBColorSpace : T.NoColorSpace; if (tekrar) t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 4; return t; }));
+// glb içindeki ağı metre cinsinden düz geometriye çevir
+const ac = mesh => { mesh.updateWorldMatrix(true, false); const g = mesh.geometry, o = new T.BufferGeometry(), v = new T.Vector3(), n3 = new T.Matrix3().getNormalMatrix(mesh.matrixWorld); for (const k of ['position', 'normal', 'uv', '_teker']) { const a = g.attributes[k], b = new Float32Array(a.count * a.itemSize); for (let i = 0; i < a.count; i++) { if (k === 'position' || k === 'normal') { v.fromBufferAttribute(a, i); k === 'position' ? v.applyMatrix4(mesh.matrixWorld) : v.applyMatrix3(n3).normalize(); v.toArray(b, i * 3); } else for (let j = 0; j < a.itemSize; j++) b[i * a.itemSize + j] = a.getComponent(i, j); } o.setAttribute(k, new T.BufferAttribute(b, a.itemSize)); } o.setIndex(g.index); o.computeBoundingBox(); return o; };
+// geometri paketleri: { ad: base64 }
+const paket = {}, pak = n => paket[n] ??= dene(() => fetch(`v/geo/${n}.json`).then(r => { if (!r.ok) throw new Error(n); return r.json(); })).catch(e => { delete paket[n]; throw e; });
+const coz = s => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; };
+const BOL = { trafik: ['trafik1', 'trafik2'], insan: ['insan1', 'insan2', 'insan3'] };
+const ikili = G.ikili = async (ad, L) => { for (const n of L) { const p = await pak(n); if (p[ad]) return coz(p[ad]); } throw new Error(ad); };
+const glb = async (ad, L) => GL.parseAsync(await ikili(ad, L), '');
+G.aracGeo = ad => V.geo[ad] ??= say(glb(ad, /_t$/.test(ad) ? BOL.trafik : [ad]).then(g => { let m; g.scene.traverse(q => { if (q.isMesh) m = q; }); return ac(m); }));
+G.aracDoku = async (ad, buyuk) => { const t = await Promise.all([G.dokuAl(`arac/${ad}_${buyuk ? 'r' : 'k'}`), G.dokuAl(`arac/${ad}_${buyuk ? 'p' : 'o'}`, false), buyuk ? G.dokuAl(`arac/${ad}_n`, false) : null, G.dokuAl(`arac/${ad}_i`, false)]); t.forEach(q => { if (q?.flipY) { q.flipY = false; q.needsUpdate = true; } }); return t; };
+G.aracDokuSil = async ad => { for (const k of ['r' + true, 'p' + false, 'n' + false]) { const t = V.doku[`arac/${ad}_${k}`]; if (t) (await t).dispose(); } };
+const KISI = ['Male_Adult_01', 'Male_Adult_04', 'Male_Adult_06', 'Male_Adult_08', 'Male_Adult_11', 'Male_Adult_14', 'Male_Adult_17', 'Female_Adult_01', 'Female_Adult_02', 'Female_Adult_05', 'Female_Adult_08', 'Female_Adult_14', 'Business_Male_01', 'Business_Female_02', 'Male_Adult_03', 'Male_Adult_09', 'Wood_Male_01', 'Sports_Male_02', 'Business_Male_04', 'Fire_Male_06', 'Pilot_Male_01', 'Chef_Female_01', 'Construction_Male_08', 'Gardener_Male_01', 'Delivery_Male_01', 'Medical_Female_02', 'Female_Adult_06', 'Female_Party_02', 'Sports_Male_04', 'Male_Adult_13']; G.KISI = KISI;
+const yuzAl = k => Promise.all([glb(k, V.ilk ? ['y_' + k] : BOL.insan), dene(() => TL.loadAsync(`v/insan/${k}.webp`))]).then(([g, t]) => { t.flipY = false; t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; const m = new T.MeshLambertMaterial({ map: t, alphaTest: .5, side: T.DoubleSide }); g.scene.traverse(q => { if (q.isMesh) { m.onBeforeCompile = s => { G.D.H.ort(s); s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', 'diffuseColor*=texture2D(map,vMapUv,-.7);'); }; q.material = m; q.castShadow = false; q.frustumCulled = false; } }); V.ins[k] = g.scene; });
+G.insanYukle = async k => { await yuzAl(k); let m; V.ins[k].traverse(q => { if (q.isMesh) m = q; }); try { G.D.rend.initTexture(m.material.map); } catch (e) { } };
+G.yuklemeler = async trafik => {
+  const D = ['asfalt', 'karo', 'meydan', 'parke', 'cim', 'siva', 'tas', 'beton', 'mermer', 'kiremit', 'ahsap', 'metal', 'boya', 'kumas', 'cali', 'kaya'], C = ['modern', 'balkon', 'levanten', 'seramik', 'tugla', 'ofis', 'loca', 'yan', 'fabrika'];
+  if (G.pinar) D.push('saha', 'toprak', 'sac'); // Pınarbaşı'nın kendi yüzeyleri
+  const is = []; V.d = {}; const al = (k, y, r) => is.push(G.dokuAl(y, r).then(t => V.d[k] = t));
+  for (const d of D) { al(d, 'doku/' + d); al(d + '_n', 'doku/' + d + '_n', false); } for (const c of C) { al('c_' + c, 'doku/c_' + c); al('c_' + c + '_m', 'doku/c_' + c + '_m', false); al('c_' + c + '_n', 'doku/c_' + c + '_n', false); }
+  al('dukkan', 'doku/dukkan'); al('dukkan_m', 'doku/dukkan_m', false); al('dukkan_n', 'doku/dukkan_n', false); al('su_n', 'doku/su_n', false); al('bulut', 'doku/bulut', false); al('gok', 'doku/gok', false); al('dukkan_ic', 'doku/dukkan_ic'); al('oda', 'doku/oda'); al('yol', 'doku/yol'); al('yaprak', 'agac/yaprak'); al('dal', 'agac/dal'); al('kabuk', 'agac/kabuk'); al('kabuk_n', 'agac/kabukn', false);
+  al('m_esya', 'model/esya'); al('m_cim', 'model/cim'); if (!G.pinar) al('m_cam', 'model/cam'); is.push(say(dene(() => fetch('v/model/model.json').then(r => { if (!r.ok) throw new Error('model'); return r.json(); })).then(j => V.model = j)));
+  is.push(say(dene(() => Promise.all([fetch('v/agac/agac.json').then(r => r.json()), ikili('agac', ['agac'])])).then(([j, b]) => { V.agac = {}; for (const k in j) { const e = j[k], g = new T.BufferGeometry(), f = q => new Float32Array(b, e[q][0], e[q][1]); g.setAttribute('position', new T.BufferAttribute(f('p'), 3)); g.setAttribute('normal', new T.BufferAttribute(f('n'), 3)); g.setAttribute('uv', new T.BufferAttribute(f('u'), 2)); const c = f('c'), C = new Float32Array(c.length * 3); for (let i = 0; i < c.length; i++) C[i * 3] = C[i * 3 + 1] = C[i * 3 + 2] = c[i]; g.setAttribute('color', new T.BufferAttribute(C, 3)); g.setIndex(new T.BufferAttribute(new Uint16Array(b, e.i[0], e.i[1]), 1)); V.agac[k] = g; } })));
+  for (const a of trafik) { is.push(G.aracGeo(a + '_t')); is.push(G.aracDoku(a)); }
+  for (const k of KISI.slice(0, 17)) is.push(say(yuzAl(k)));
+  for (const [c, f] of [['E', 'Male_Adult_08_a'], ['K', 'Female_Adult_05_a']]) is.push(say(glb(f, BOL.insan).then(g => { V['an' + c] = {}; for (const a of g.animations) V['an' + c][a.name] = a; })));
+  await Promise.all(is); V.ilk = 1;
+};
+// yürüyen, bekleyen, el sallayan insanlar
+G.insanYap = (k, hal = 'dur') => { const ad = typeof k === 'string' ? k : KISI[k % KISI.length], g = new T.Group(), s = iskeletKopya(V.ins[ad]); s.scale.multiplyScalar(1.13); g.add(s); const m = g.mix = new T.AnimationMixer(s), A = V[/Female/.test(ad) ? 'anK' : 'anE']; g.oyna = (h, hiz = 1) => { if (g.hal === h) return; const e = g.akt, y = m.clipAction(A[h] || A.dur); y.reset().play(); y.timeScale = hiz; if (e) e.crossFadeTo(y, .3, false); g.akt = y; g.hal = h; }; g.oyna(hal); m.update(Math.random() * 3); return g; };
+}

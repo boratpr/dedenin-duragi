@@ -1,0 +1,25 @@
+Dedenin Durağı, kullanılan açık kaynaklar
+
+Araç modelleri: Mint originals (mint.gg, mintdotgg/free-3d-models), CC0. Boya, plaka, yazı ve kaplamaları bu oyun için yeniden yapıldı; gerçek marka yoktur.
+İnsan modelleri ve hareketleri: Microsoft Rocketbox (github.com/microsoft/Microsoft-Rocketbox), MIT, Copyright (c) Microsoft Corporation.
+Yer ve duvar dokuları: OSM2World default style (github.com/tordanik/OSM2World-default-style), ambientCG kaynaklı, CC0. Pınarbaşı'nın avlu ve toprak dokuları bunlardan türetildi, oluklu sac bu oyun için yapıldı.
+Ağaçlar: ez-tree (github.com/dgreenheck/ez-tree), MIT, Copyright (c) Daniel Greenheck.
+3D motoru ve su dokusu: three.js (github.com/mrdoob/three.js), MIT, Copyright (c) three.js authors.
+Yazı tipleri: Barlow Condensed, Oswald, Poppins, Pacifico, Lobster, Anton, DM Serif Display, Bebas Neue (Google Fonts) ve DSEG (Keshikan), SIL Open Font License 1.1.
+Bina cepheleri, dükkânlar, kedi, palmiye, Saat Kulesi, şehir düzeni, gökyüzü ve bulutlar, kabartma haritaları, sesler ve oyunun kodu bu oyun için yapıldı.
+
+MIT lisansı metni:
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+Araç kaplamaları (cam, far, stop, ızgara, jant, kapı çizgileri; Beta 4.3): bu oyun için sıfırdan çizildi. Marka adları ve amblemler uydurmadır.
+Bina cepheleri, dükkân önleri ve içleri, pencere arkasındaki odalar ve asfalt (Beta 4.4): bu oyun için sıfırdan maket kurularak ve hesapla üretildi (Blender ile çizildi). Dükkân adları uydurmadır. Tabelalardaki yazı tipleri yukarıda sayılan SIL Open Font License yazı tipleridir.
+Pınarbaşı haritasındaki yol, bina ve arsa izleri (Beta 5.2): © OpenStreetMap katkıcıları (openstreetmap.org/copyright) ve Overture Maps Foundation (overturemaps.org), Open Database License 1.0 (opendatacommons.org/licenses/odbl/1-0). Türetilmiş veri js/pinarveri.js dosyasındadır ve aynı lisansla kullanılabilir. Fabrika, okul, benzinlik ve dükkân adları uydurmadır.
+Hazır modeller (Beta 5.4): Poly Haven (polyhaven.com), hepsi CC0 (kamu malı, creativecommons.org/publicdomain/zero/1.0). Telefon için hafifletildi, bitkiler ve fabrika cephesi resme çevrildi.
+- Sokak lambası: Street Lamp 01, Josh Dean, polyhaven.com/a/street_lamp_01
+- Mavi kasa: Industrial Plastic Container, Galo Benivegna, polyhaven.com/a/industrial_pastic_container
+- Tuğla fabrika cephesi: Modular Factory Facade, James Ray Cock, polyhaven.com/a/modular_factory_facade
+- Bank: Modular Street Seating, Stuart Attenborrow, polyhaven.com/a/modular_street_seating
+- Köknar: Fir Tree 01, Rico Cilliers ve Rob Tuytel, polyhaven.com/a/fir_tree_01
+- Sarı çiçek: Celandine 01, Rico Cilliers ve Rob Tuytel, polyhaven.com/a/celandine_01
+- Çim: Grass Medium 01, Rico Cilliers ve Rob Tuytel, polyhaven.com/a/grass_medium_01
