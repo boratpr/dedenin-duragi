@@ -37,7 +37,7 @@ button,input{font:inherit;color:inherit}button{border:0;cursor:pointer;touch-act
 #giris .d{display:flex;gap:calc(var(--u)*1)}#giris .b{min-height:max(44px,calc(var(--u)*5));font-size:calc(var(--u)*2.1);padding-inline:calc(var(--u)*2.6)}
 #yukc{height:calc(var(--u)*.5);border-radius:9px;background:#2a3138;overflow:hidden;margin-top:calc(var(--u)*.8)}#yukc i{display:block;height:100%;width:0;background:var(--sari);transition:width .3s}
 </style>
-<section id="giris" class="yuk"><div class="g"><h1>Dedenin Durağı</h1><div class="dama"></div><p>Beta 6.0: Tuşlarla sürüş ve başlangıç ayarları geldi. Harita verisi: © OpenStreetMap katkıcıları</p><div id="yuk" role="status"><span id="yukt">Şehir yükleniyor</span><div id="yukc"><i></i></div></div><div class="d"><button class="b" id="devam" hidden>Devam et</button><button class="b" id="basla" hidden>Kontağı çevir</button></div></div></section>
+<section id="giris" class="yuk"><div class="g"><h1>Dedenin Durağı</h1><div class="dama"></div><p>Beta 6.1: Sağ sol tuşlarıyla sürüş ve başlangıç ayarları geldi. Harita verisi: © OpenStreetMap katkıcıları</p><div id="yuk" role="status"><span id="yukt">Şehir yükleniyor</span><div id="yukc"><i></i></div></div><div class="d"><button class="b" id="devam" hidden>Devam et</button><button class="b" id="basla" hidden>Kontağı çevir</button></div></div></section>
 
 <style>
 #hud{position:absolute;inset:0;pointer-events:none;z-index:2}#hud>*{position:absolute}#hud button,#hud .t{pointer-events:auto}#hud>#tel,#hud>#harita,#hud>#istem,#hud>#balon,#hud>#sag,#hud>#vmod,#hud>#vites,#hud>.ped,#hud>#doldur{z-index:1}#hud>#tel{z-index:2;min-height:44px}
@@ -65,9 +65,8 @@ button,input{font:inherit;color:inherit}button{border:0;cursor:pointer;touch-act
 .icten #metre{display:none}.icten #istem{bottom:calc(var(--u)*18.4)}.man.icten #istem{left:50%}.icten #vites{background:none;box-shadow:none}.icten #vites svg{opacity:0}.yan #vites svg{opacity:1}.yan.man #vites{background:linear-gradient(160deg,#a9b0b5,#5d656b)}.icten #vmod{bottom:calc(var(--u)*14.6)}
 .bakis #direk,.bakis #vites,.bakis #vmod{display:none}.bakis.geri #direk{display:block}.bakis.geri.man #vites{display:block;background:linear-gradient(160deg,#a9b0b5,#5d656b)}
 .icten #direk{left:calc(var(--u)*12.3);bottom:calc(var(--u)*-2.5);width:calc(var(--u)*19.4);height:calc(var(--u)*19.4);box-shadow:none}.icten #direk::before{border-radius:0;inset:calc(var(--u)*-7) calc(var(--u)*-6) 0 calc(var(--u)*-12.3)}.icten #direk svg{opacity:0}.yan #direk svg{opacity:1}
-.ped svg{display:none}.tus .ped{background:rgba(14,17,20,.78);box-shadow:none;border-radius:calc(var(--u)*.9)}.tus .ped::before{display:none}.tus .ped svg{display:block;position:absolute;left:0;right:0;top:calc(var(--u)*1.7);margin:auto;width:42%;pointer-events:none}.tus .ped b{background:none}.tus .ped:active,.tus .ped.a{background:rgba(245,183,0,.9)}
 #gaz{right:calc(var(--u)*2);width:calc(var(--u)*7.4);height:calc(var(--u)*14)}#fren{right:calc(var(--u)*10.8);width:calc(var(--u)*9);height:calc(var(--u)*9.4)}
-.tus #gaz,.tus #fren{width:calc(var(--u)*9);height:calc(var(--u)*10);bottom:calc(var(--u)*2)}.tus #fren{right:calc(var(--u)*12)}.tus #vites{right:calc(var(--u)*22.4)}.iki #oklar{left:calc(var(--u)*2);bottom:calc(var(--u)*19.6)}.iki #oklar span{width:calc(var(--u)*7.7);height:calc(var(--u)*6.4)}.iki #oklar svg{width:30%}.iki.icten #oklar{left:calc(var(--u)*2);bottom:calc(var(--u)*18.6)}
+.iki #oklar{left:calc(var(--u)*2);bottom:calc(var(--u)*19.6)}.iki #oklar span{width:calc(var(--u)*7.7);height:calc(var(--u)*6.4)}.iki #oklar svg{width:30%}.iki.icten #oklar{left:calc(var(--u)*2);bottom:calc(var(--u)*18.6)}
 </style>
 <div id="hud" hidden>
   <div id="etk"><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i></div>
@@ -88,7 +87,7 @@ button,input{font:inherit;color:inherit}button{border:0;cursor:pointer;touch-act
   <div id="oklar" class="t" hidden><span class="cam"><svg viewBox="0 0 30 40"><path d="M24 4L6 20l18 16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cam"><svg viewBox="0 0 30 40"><path d="M6 4l18 16L6 36" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
   <div id="cubuk" class="t" role="slider" aria-label="Yürüme çubuğu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
   <div class="t" id="vites" role="slider" aria-label="Vites" aria-valuetext="1" hidden><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="8" fill="#121416"/><path d="M28 24v52M72 24v52M28 50h44" fill="none" stroke="#4b5258" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 24v52M72 24v52M28 50h44" fill="none" stroke="#050606" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><g id="vyaz"><text x="11" y="21">1</text><text x="11" y="90">2</text><text x="89" y="21">3</text><text x="50" y="39">N</text><text x="89" y="90">R</text></g><g id="vtop"><circle r="13" fill="#0c0d0f"/><circle r="12" fill="#2b3035"/><circle r="7.500" fill="#8f979d"/><circle r="6" cy="-.8" fill="#c3cacf"/></g></svg></div><button class="b cam" id="vmod">Otomatik</button>
-  <button class="ped" id="fren"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M4 6l16 18L36 6" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Fren</b></button><button class="ped" id="gaz"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M4 24L20 6l16 18" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Gaz</b></button>
+  <button class="ped" id="fren"><b>Fren</b></button><button class="ped" id="gaz"><b>Gaz</b></button>
 </div>
 
 <style>
