@@ -5,11 +5,11 @@ const $ = i => document.getElementById(i);
 let dik = false; const duzen = () => { const w = innerWidth, h = innerHeight, o = $('oyun'); if (!w || !h) return; dik = h > w * 1.05; G.W = dik ? h : w; G.H = dik ? w : h; o.style.width = G.W + 'px'; o.style.height = G.H + 'px'; o.style.transform = dik ? `translateX(${w}px) rotate(90deg)` : ''; document.documentElement.style.setProperty('--u', Math.max(7.2, Math.min(13, G.W / 80, G.H / 38)).toFixed(2) + 'px'); G.dik = dik; G.boyut?.(); }; addEventListener('resize', duzen); addEventListener('orientationchange', () => setTimeout(duzen, 250)); duzen();
 
 G.yukle = p => { $('yukc').firstElementChild.style.width = (p * 100).toFixed(0) + '%'; };
-const hata = G.yukHata = () => { $('yukt').textContent = 'Yüklenemedi. İnternetini kontrol edip yeniden dene.'; const b = $('basla'); b.hidden = false; b.textContent = 'Yeniden dene'; b.onclick = () => location.reload(); };
+const hata = G.yukHata = e => { $('yukt').textContent = e?.uc ? 'Bu tarayıcı 3D görüntüyü açamadı. Açık oyun sekmelerini kapatıp Chrome ya da Safari ile dene.' : e && !e.ag ? 'Oyun açılırken hata oldu: ' + String(e.message || e).slice(0, 120) : 'İnternet koptu, bir dosya inmedi. Yeniden dene.' + (e ? ' (' + e.message.slice(0, 60) + ')' : ''); const b = $('basla'); b.hidden = false; b.textContent = 'Yeniden dene'; b.onclick = () => location.reload(); };
 try {
   const yazi = document.fonts?.load ? Promise.race([Promise.all(['700 40px "Barlow Condensed"', '600 40px "Barlow Condensed"', '700 20px DSEG7'].map(f => document.fonts.load(f, 'ŞİĞ0'))), new Promise(r => setTimeout(r, 2500))]).catch(() => { }) : 0;
   const kedi = G.ikili('kedi', ['agac']); await G.yuklemeler(G.TRAFIK); await yazi; const kb = await kedi; $('yukt').textContent = 'Şehir kuruluyor'; await new Promise(r => setTimeout(r, 40)); G.dunyaKur(); G.V.kedi = G.D.kediGeo(kb); G.oyunKur(); if (G.pinar) await G.pinarInsan();
-} catch (e) { console.error(e); hata(); return; }
+} catch (e) { console.error(e); hata(e); return; }
 
 const t = G.tus, O = G.O; G.kornaCal = () => { G.Ses.korna(G.S.sus.korna); G.mus.korna(); };
 const bas = (id, k) => { const e = $(id), ac = v => ev => { ev.preventDefault(); t[k] = v; e.classList.toggle('a', !!v); if (v) { G.Ses.ac(); try { e.setPointerCapture(ev.pointerId); } catch (x) { } } }; e.addEventListener('pointerdown', ac(1)); for (const o of ['pointerup', 'pointercancel', 'lostpointercapture']) e.addEventListener(o, ac(0)); };

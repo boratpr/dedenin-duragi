@@ -2,7 +2,7 @@
 G.dunyaKur = () => {
 const T = THREE, PI = Math.PI, X = G.X, ZT = G.Z, Z = ZT.slice(G.GK), V = G.V, d = V.d; let R = G.rng; // ZT bütün sokaklar, Z eski şehrin sokakları
 const el = document.getElementById('sahne');
-const rend = new T.WebGLRenderer({ canvas: el, antialias: true, powerPreference: 'high-performance' });
+let rend; for (const a of [{ antialias: true, powerPreference: 'high-performance' }, { antialias: true }, { antialias: false, powerPreference: 'low-power' }]) try { rend = new T.WebGLRenderer({ canvas: el, ...a }); break; } catch (e) { } if (!rend) { const h = new Error('3D'); h.uc = 1; throw h; }
 rend.shadowMap.enabled = true; rend.shadowMap.type = T.VSMShadowMap; rend.shadowMap.autoUpdate = false; rend.toneMapping = T.ACESFilmicToneMapping; rend.toneMappingExposure = .9;
 const K_ = G.buk, S = new T.Scene(), cam = K_.kam(new T.PerspectiveCamera(56, 1, .4, 900), () => G.film ? G.film.odak : G.yur ? G.yur.oda ? null : G.yur : G.O || null); { const ek = S.add; S.add = function (...L) { for (const o of L) if (o.isGroup) K_.tak(o, S); return ek.apply(this, L); }; } // gruplar düz ızgarada yürür, kıvrık yerinde çizilir
 S.fog = new T.FogExp2('#b9c9d6', .0036);
