@@ -4,7 +4,7 @@
 
 ## Oynamak
 
-GitHub Pages açıkken oyun, deponun Pages adresinde doğrudan açılır. Telefonu yan çevirin.
+https://boratpr.github.io/dedenin-duragi/ adresini telefonda açın ve telefonu yan çevirin.
 
 Bilgisayarda denemek için bu klasörde küçük bir sunucu açın, `index.html` dosyasına çift tıklamak yetmez:
 
@@ -28,6 +28,11 @@ Oyun kaydı oynayan kişinin kendi tarayıcısında durur. Tarayıcı verisi sil
 
 ## Lisans
 
-Başkalarına ait modeller, dokular, yazı tipleri ve three.js kendi lisanslarıyla kullanılır, tam liste `lisans.txt` içindedir. `js/pinarveri.js` © OpenStreetMap katkıcıları ve Overture Maps Foundation verisinden türetilmiştir, Open Database License 1.0 ile paylaşılır.
+Oyunun kendi kodu MIT lisanslıdır, metni `LICENSE` dosyasındadır.
 
-Oyunun kendi kodu için henüz bir açık kaynak lisansı seçilmedi.
+MIT yalnız bu oyun için yazılan kodu ve yapılan içeriği kapsar. Başkalarına ait olanlar kendi lisanslarıyla kalır, tam liste `lisans.txt` içindedir:
+
+- `js/pinarveri.js`: © OpenStreetMap katkıcıları ve Overture Maps Foundation verisinden türetildi, Open Database License 1.0
+- Modeller ve dokular: CC0 ve MIT
+- Yazı tipleri: SIL Open Font License 1.1
+- `uc/` (three.js): MIT, © three.js authors
