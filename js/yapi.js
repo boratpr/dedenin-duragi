@@ -6,7 +6,7 @@ const renk = {}; G.renk = c => renk[c] ??= new T.Color(c);
 const geo = {}; const ge = (k, f) => geo[k] ??= f();
 // malzeme başına doku ölçeği (birim başına tekrar)
 const OLC = { asfalt: .31, karo: .28, meydan: .19, parke: .3, cim: .24, siva: .3, tas: .26, beton: .2, mermer: .25, kiremit: .36, ahsap: .5, metal: .4, duz: .32, krom: .5, kumas: 1.1, cali: .55, saha: .17, toprak: .19, bordur: .45 };
-const _m = new T.Matrix4(), _p = new T.Vector3(), _q = new T.Quaternion(), _e = new T.Euler(), _s = new T.Vector3(), _v = new T.Vector3(), _w = new T.Vector3(), _n = new T.Matrix3();
+const ZEM = new Set(['asfalt', 'karo', 'meydan', 'parke', 'cim', 'zbeton', 'saha', 'toprak', 'bordur', 'cizgi']), _m = new T.Matrix4(), _p = new T.Vector3(), _q = new T.Quaternion(), _e = new T.Euler(), _s = new T.Vector3(), _v = new T.Vector3(), _w = new T.Vector3(), _n = new T.Matrix3();
 // şehir kıvrıldığı için kuzey-güney yönünde uzun kutu ve levhalar ara köşe alır (yalnız uzun olanlar)
 const bolun = g => { const e = _m.elements, a = Math.abs(e[2]), b = Math.abs(e[6]), c = g === geo.k ? Math.abs(e[10]) : 0, u = Math.max(a, b, c); if (u < (g === geo.k ? 14.5 : 8)) return g; const n = Math.ceil(u / 10), y = u === a ? 0 : u === b ? 1 : 2; return ge(`${g === geo.k ? 'kb' : 'pb'}${y},${n}`, () => { const s = [1, 1, 1]; s[y] = n; return g === geo.k ? new T.BoxGeometry(1, 1, 1, ...s) : new T.PlaneGeometry(1, 1, s[0], s[1]); }); };
 const IRI = G.IRI = 3.2; // yarıçapı bundan küçük parçalar ayrıntı sayılır
@@ -21,7 +21,7 @@ class Yapi {
     let hedef = this; if (this.gecis) { const hep = tur === 'cizgi' || tur === 'isik'; if (this.gecis === 2 && hep) return this; g.boundingSphere ?? g.computeBoundingSphere(); const r = g.boundingSphere.radius * _m.getMaxScaleOnAxis(), iri = hep || r >= IRI; if (this.gecis === 1) { if (!iri) return this; } else { G.dipCiz?.(_m, g, tur); if (iri) return this; if (r < 1.05) hedef = this.ufak; } }
     else if (this.ufak && tur !== 'cizgi' && tur !== 'isik') { g.boundingSphere ?? g.computeBoundingSphere(); if (g.boundingSphere.radius * _m.getMaxScaleOnAxis() < 1.05) hedef = this.ufak; }
     if (!this.gecis && this.ufak && G.dipCiz) G.dipCiz(_m, g, tur);
-    if (this.buk && (g === geo.k || g === geo.p)) g = bolun(g); const b = hedef.kova(tur), base = b.p.length / 3, P = g.attributes.position, N = g.attributes.normal, U = g.attributes.uv, o = OLC[tur]; c = G.renk(c); _n.getNormalMatrix(_m);
+    if (this.buk && this.yokus(tur, g, c, hedef, uv)) return this; if (this.buk && (g === geo.k || g === geo.p)) g = bolun(g); const b = hedef.kova(tur), base = b.p.length / 3, P = g.attributes.position, N = g.attributes.normal, U = g.attributes.uv, o = OLC[tur]; c = G.renk(c); _n.getNormalMatrix(_m);
     for (let i = 0; i < P.count; i++) {
       _v.fromBufferAttribute(P, i).applyMatrix4(_m); b.p.push(_v.x, _v.y, _v.z); _w.fromBufferAttribute(N, i).applyMatrix3(_n).normalize(); b.n.push(_w.x, _w.y, _w.z); b.c.push(c.r, c.g, c.b);
       if (uv) b.u.push(uv[0] + U.getX(i) * uv[2], uv[1] + U.getY(i) * uv[3]);
@@ -31,6 +31,19 @@ class Yapi {
     }
     if (g.index) for (let i = 0; i < g.index.count; i++) b.i.push(base + g.index.getX(i)); else for (let i = 0; i < P.count; i++) b.i.push(base + i);
     return this;
+  }
+  // yokuştaki parça. Zemin türleri yüzeye bölünerek oturur, binalar düz durur ve eteği yokuşa uzar, küçük eşya olduğu gibi kalkar
+  yokus(tur, g, c, hedef, uv) {
+    const K = G.buk, e = _m.elements; g.boundingSphere ?? g.computeBoundingSphere(); const s = g.boundingSphere, R = s.radius * _m.getMaxScaleOnAxis(); _v.copy(s.center).applyMatrix4(_m); const mx = _v.x, mz = _v.z; if (K.duzMu(Math.min(mx - R, this.capa ? this.capa[0] : mx), Math.max(mx + R, this.capa ? this.capa[0] : mx), Math.min(mz - R, this.capa ? this.capa[1] : mz), Math.max(mz + R, this.capa ? this.capa[1] : mz))) return false;
+    const b = hedef.kova(tur), P = g.attributes.position, N = g.attributes.normal, U = g.attributes.uv, o = OLC[tur], n = P.count, V = [], zem = ZEM.has(tur); c = G.renk(c); _n.getNormalMatrix(_m);
+    for (let i = 0; i < n; i++) { _v.fromBufferAttribute(P, i).applyMatrix4(_m); _w.fromBufferAttribute(N, i).applyMatrix3(_n).normalize(); let u, v; if (uv) { u = uv[0] + U.getX(i) * uv[2]; v = uv[1] + U.getY(i) * uv[3]; } else if (o) { const ax = Math.abs(_w.x), ay = Math.abs(_w.y), az = Math.abs(_w.z); ay > .72 ? (u = _v.x * o, v = _v.z * o) : ax > az ? (u = _v.z * o, v = _v.y * o) : (u = _v.x * o, v = _v.y * o); } else { u = U ? U.getX(i) : 0; v = U ? U.getY(i) : 0; } V.push([_v.x, _v.y, _v.z, _w.x, _w.y, _w.z, u, v]); }
+    let I = []; if (g.index) for (let i = 0; i < g.index.count; i++) I.push(g.index.getX(i)); else for (let i = 0; i < n; i++) I.push(i); let C = V;
+    if (this.capa) { const Y = K.y(...this.capa); for (const v of V) { const t = Math.max(0, Math.min(1, (v[1] - .5) / 2.6)), y = v[1]; v[1] += t * (Y - K.y(v[0], v[2])); if (y < .4) v[1] -= .7; } }
+    else if (this.kati) { const px = this.o.elements[12], pz = this.o.elements[14], Y = Math.min(K.y(px, pz), K.y(px + 6, pz + 6), K.y(px - 6, pz + 6), K.y(px + 6, pz - 6), K.y(px - 6, pz - 6)); for (const v of V) v[1] += Y - K.y(v[0], v[2]); }
+    else if (G.pinar && !zem && R > 3.6) { for (const v of V) if (v[1] < .35) v[1] -= .4; } // 1:1 haritada eğim az: bina bütün durur, eteği toprağa girer
+    else if (zem || R > 3.6) [C, I] = K.bol(V, I, 8);
+    else { const a = this.o.elements, yakin = Math.hypot(a[12] - mx, a[14] - mz) < 6, Y = yakin ? K.y(a[12], a[14]) : K.y(mx, mz); for (const v of V) v[1] += Y - K.y(v[0], v[2]); }
+    const base = b.p.length / 3, t = this.tohum || 0, yy = uv && uv[0] + uv[2] / 2 >= .5 ? 1 : 0; for (const v of C) { b.p.push(v[0], v[1], v[2]); b.n.push(v[3], v[4], v[5]); b.c.push(c.r, c.g, c.b); b.u.push(v[6], v[7]); b.b.push(t); b.y.push(yy); } for (const i of I) b.i.push(base + i); return true;
   }
   kutu(t, c, x, y, z, w, h, d, ry = 0, rx = 0, rz = 0) { return this.ekle(t, ge('k', () => new T.BoxGeometry(1, 1, 1)), c, x, y, z, w, h, d, rx, ry, rz); }
   // köşesi pahlı kutu

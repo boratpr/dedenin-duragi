@@ -53,7 +53,7 @@ G.vitrinKur = () => {
 const T = THREE, D = G.D, rend = D.rend, O = G.O, E = G.E, Ses = G.Ses, $ = i => document.getElementById(i), kis = G.ic.kis;
 // sergi arabaları: yalnız yakındayken çizilir
 const sergi = []; if (!G.pinar) [[0, SERGI], [1, SERGI2]].forEach(([n, L]) => { const d = G.dukkanlar[n]; for (const [tip, x, z, h, boya, ek] of L) { const m = G.aracYap(tip, { boya, ...ek }); m.position.set(d.cx + x, .165, d.cz + z); m.rotation.y = h; m.visible = false; m.uzak = 0; D.S.add(m); sergi.push(m); } });
-const adim = () => { const o = G.odak(), g = G.gece; for (const m of sergi) { const p = m.position, u = Math.hypot(p.x - o.x, p.z - o.z); m.visible = u < 85 && !D.gizli(G.buk.x(p.x, p.z), G.buk.z(p.x, p.z), 3, 3); if (m.ek) m.ek.visible = u < 45; } if (O.m?.neon) O.m.neon.material.opacity = .22 + g * .78; };
+const adim = () => { const o = G.odak(), g = G.gece; for (const m of sergi) { const p = m.position, u = Math.hypot(p.x - o.x, p.z - o.z); m.visible = u < 85 && !D.gizli(G.buk.x(p.x, p.z), G.buk.z(p.x, p.z), 3, 3 + G.buk.y(p.x, p.z)); if (m.ek) m.ek.visible = u < 45; } if (O.m?.neon) O.m.neon.material.opacity = .22 + g * .78; };
 // kapının önü. yaya: yürüyerek gelindi
 const yakin = (x, z, yaya) => { if (G.pinar) return null; for (const d of G.dukkanlar) { const dz = z - d.cz; if (Math.abs(x - d.cx) > 20 || dz < 7.5 || dz > (yaya ? 25 : 31)) continue; if (d.id === 'galeri') return [[['Galeriye gir', () => ac('galeri')]], 'galeri']; if (yaya) return null; return [[O.tur === 'taksi' ? ['Arabayı içeri al', () => ac('oto')] : ['Otoshop yalnız taksilere bakıyor', () => E.mesaj('Taksinle gel, işlemler ona yapılıyor.')]], 'oto' + O.tur]; } return null; };
 

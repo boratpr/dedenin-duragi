@@ -23,3 +23,8 @@ Hazır modeller (Beta 5.4): Poly Haven (polyhaven.com), hepsi CC0 (kamu malı, c
 - Köknar: Fir Tree 01, Rico Cilliers ve Rob Tuytel, polyhaven.com/a/fir_tree_01
 - Sarı çiçek: Celandine 01, Rico Cilliers ve Rob Tuytel, polyhaven.com/a/celandine_01
 - Çim: Grass Medium 01, Rico Cilliers ve Rob Tuytel, polyhaven.com/a/grass_medium_01
+
+Arazi yüksekliği (yokuşlar ve tepeler)
+- Terrain Tiles (Mapzen / AWS Açık Veri): https://registry.opendata.aws/terrain-tiles/ . İçindeki kaynaklar: SRTM, U.S. Geological Survey izniyle; EU-DEM, Avrupa Birliği'nin desteklediği Copernicus verileri kullanılarak üretildi. Yükseklikler oyun için küçültüldü ve yumuşatıldı.
+
+Harita sembolleri (js/simge.js) bu oyun için çizildi.
